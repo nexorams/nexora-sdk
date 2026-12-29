@@ -28,7 +28,10 @@ const ok = (body) => ({ status: 200, body });
 const FAST = { baseDelayMs: 2, maxDelayMs: 10 };
 const TOKEN = `nxi_${'a'.repeat(64)}`;
 
-test('SDK version for this feature set', () => { assert.equal(SDK_VERSION, '2.5.0'); });
+test('SDK version is at least the release that introduced this feature set (2.4.0)', () => {
+  const [maj, min] = SDK_VERSION.split('.').map(Number);
+  assert.ok(maj > 2 || (maj === 2 && min >= 4), `SDK_VERSION ${SDK_VERSION} is older than 2.4.0`);
+});
 
 test('automatic retries', async (t) => {
   await t.test('a read is retried after 503/502/504 and succeeds', async () => {

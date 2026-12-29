@@ -33,8 +33,13 @@
   "scripts": {
     "build:cjs": "tsc -p tsconfig.json",
     "build:esm": "tsc -p tsconfig.esm.json",
+    "sync-version": "node scripts/sync-version.js",
+    "check-version": "node scripts/sync-version.js --check",
+    "prebuild": "npm run sync-version",
     "build": "node build.js",
+    "pretypecheck": "npm run sync-version",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "version": "npm run sync-version && git add src/version.ts",
     "test": "node --test test/*.test.js",
     "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },
