@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-29
+
+Parent Portal resources and Marketplace installation-token support. Fixed: the version sent in the User-Agent now matches package.json.
+
 ## [2.4.0] - 2026-10-21
 
 Backwards compatible: nothing is renamed.
