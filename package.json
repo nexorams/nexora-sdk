@@ -5,6 +5,9 @@
   "main": "./dist/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
+  "bin": {
+    "nexora": "./bin/nexora.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -26,6 +29,7 @@
   },
   "files": [
     "dist",
+    "bin",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

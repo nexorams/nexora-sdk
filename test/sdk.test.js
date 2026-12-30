@@ -791,6 +791,25 @@ test('Nexora SDK Comprehensive Test Suite', async (t) => {
       assert.equal(lastRequest.url, '/developer/v1/project/modules/ATTENDANCE/disable');
     });
 
+    await t2.test('Build by code: templates, applications, entities and limits map to /cloud/build', async () => {
+      mockResponse = { statusCode: 200, body: { data: [{ key: 'school' }] } };
+      await client.cloud.build.templates();
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/templates');
+      await client.cloud.build.applyTemplate('school', { name: 'Greenfield' });
+      assert.equal(lastRequest.method, 'POST');
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/templates/school/apply');
+      await client.cloud.build.limits();
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/limits');
+      const app = client.cloud.build.app('0123456789abcdef01234567');
+      await app.createEntity({ name: 'Club', key: 'club' });
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities');
+      await app.addRelationship('club', { key: 'owner', targetEntityKey: 'member', kind: 'MANY_TO_ONE' });
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities/club/relationships');
+      await app.change('roles', 'teacher', { name: 'Teacher' });
+      assert.equal(lastRequest.method, 'PUT');
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/roles/teacher');
+    });
+
     await t2.test('School operations: verbs map to /school-ops and act-as-student sends the header', async () => {
       mockResponse = { statusCode: 200, body: { data: { _id: 'c1' } } };
       await client.schoolOps.post('classes', '', { name: 'JSS 1' });

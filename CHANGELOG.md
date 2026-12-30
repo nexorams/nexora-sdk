@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `nexora.schoolOps`: the school's whole management system by code (`catalog`, `get/post/put/patch/delete`, `resource(name)`, `asStudent(id)`), through `/developer/v1/school-ops`.
 - `project.enableModule(code)` / `project.disableModule(code)` (`POST /project/modules/:code/enable|disable`, scope `modules.manage`).
+- `nexora.cloud.build`: build applications by code (starter templates, applications, entities, fields, relationships, forms, pages, dashboards, reports, workflows, roles, blueprints, limits), test keys with `builder:read` / `builder:write`.
+- `nexora` command line (`templates`, `apply`, `limits`, `app`, `school`, `call`).
 - `HttpClient.put`.
 
 ## [2.5.0] - 2026-12-29

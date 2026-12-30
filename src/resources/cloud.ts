@@ -1,5 +1,6 @@
 import { NexoraError } from '../errors/NexoraError.js';
 import { HttpClient } from '../http/client.js';
+import { CloudBuildResource } from './cloudBuild.js';
 import type {
   CloudInstallationItem,
   CloudListQuery,
@@ -101,7 +102,12 @@ export class CloudApplicationClient {
 }
 
 export class CloudResource {
-  constructor(private readonly http: HttpClient, private readonly defaultApplicationId?: string) {}
+  /** Build applications by code (entities, fields, pages, roles, workflows ...). Test keys with builder scopes. */
+  public readonly build: CloudBuildResource;
+
+  constructor(private readonly http: HttpClient, private readonly defaultApplicationId?: string) {
+    this.build = new CloudBuildResource(http);
+  }
 
   /** Organizations that granted this project access to an installed Cloud application. */
   installations(options?: RequestOptions): Promise<CloudInstallationItem[]> {

@@ -12,6 +12,8 @@ export type { MarketplaceAuthOptions, TokenClaims, TokenIntrospection, TokenSet,
 export { OrganizationsResource } from './resources/organizations.js';
 export { ProjectResource } from './resources/project.js';
 export { SchoolOpsResource } from './resources/schoolOps.js';
+export { CloudBuildResource, BuildApplication } from './resources/cloudBuild.js';
+export type { StarterTemplate, TemplateApplyResult, BuildLimits, BuildKind } from './resources/cloudBuild.js';
 export type { SchoolOperation, SchoolOpsCallOptions } from './resources/schoolOps.js';
 export { SchoolResource } from './resources/school.js';
 export { HospitalResource } from './resources/hospital.js';
