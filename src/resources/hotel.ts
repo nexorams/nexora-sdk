@@ -1,6 +1,8 @@
 import { HttpClient } from '../http/client.js';
 import {
   CreateReservationParams,
+  HotelAvailabilityQuery,
+  HotelAvailabilityResult,
   HotelGuestItem,
   HotelRoomItem,
   ListHotelRoomsQuery,
@@ -18,6 +20,10 @@ export class HotelResource {
   public readonly reservations: {
     list: (query?: ListReservationsQuery, options?: RequestOptions) => Promise<PaginatedResult<ReservationItem>>;
     create: (params: CreateReservationParams, options?: RequestOptions) => Promise<ReservationItem>;
+  };
+
+  public readonly availability: {
+    search: (query: HotelAvailabilityQuery, options?: RequestOptions) => Promise<HotelAvailabilityResult>;
   };
 
   public readonly guests: {
@@ -51,6 +57,22 @@ export class HotelResource {
         }),
       create: (params: CreateReservationParams, options?: RequestOptions) =>
         this.http.post<ReservationItem>('/hotel/reservations', params, options),
+    };
+
+    this.availability = {
+      search: (query: HotelAvailabilityQuery, options?: RequestOptions) =>
+        this.http.get<HotelAvailabilityResult>('/hotel/availability', {
+          ...options,
+          query: {
+            arrivalDate: query.arrivalDate,
+            departureDate: query.departureDate,
+            adults: query.adults,
+            children: query.children,
+            roomTypeId: query.roomTypeId,
+            promoCode: query.promoCode,
+            ...(options?.query || {}),
+          },
+        }),
     };
 
     this.guests = {

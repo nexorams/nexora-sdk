@@ -690,8 +690,23 @@ export interface ReservationItem {
   departureDate: string;
   numberOfNights: number;
   totalAmount?: number;
+  currency?: string;
   status: string;
   createdAt: string;
+}
+
+/** The rooms that can be booked for the dates; the answer names the stay and every room type with its price and what is left. */
+export interface HotelAvailabilityResult {
+  [key: string]: unknown;
+}
+
+export interface HotelAvailabilityQuery {
+  arrivalDate: string;
+  departureDate: string;
+  adults?: number;
+  children?: number;
+  roomTypeId?: string;
+  promoCode?: string;
 }
 
 export interface ListReservationsQuery {
@@ -730,6 +745,7 @@ export interface PharmacyProductItem {
   costPrice?: number;
   totalStockOnHand?: number;
   requiresPrescription?: boolean;
+  isControlled?: boolean;
   status?: string;
   createdAt: string;
 }
@@ -756,6 +772,8 @@ export interface PrescriptionItem {
   customerName?: string;
   status: string;
   prescribedDate?: string;
+  branch?: string;
+  source?: string;
   itemsCount: number;
   createdAt: string;
 }
@@ -763,8 +781,13 @@ export interface PrescriptionItem {
 export interface PharmacySaleItem {
   id: string;
   saleNumber: string;
+  receiptNumber?: string;
   totalAmount: number;
+  amountPaid?: number;
+  amountDue?: number;
   paymentStatus: string;
+  status?: string;
+  branch?: string;
   createdAt: string;
 }
 

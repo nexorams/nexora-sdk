@@ -59,6 +59,14 @@ export class BuildApplication {
   navigation<T = any>(options?: RequestOptions): Promise<T> { return this.http.get<T>(`${this.base}/navigation`, options); }
   saveNavigation<T = any>(input: Record<string, unknown>, options?: RequestOptions): Promise<T> { return this.http.put<T>(`${this.base}/navigation`, input, options); }
 
+  // the website (draft only: going live is a deliberate step in the Developer Portal)
+  siteCatalogue<T = any>(options?: RequestOptions): Promise<T> { return this.http.get<T>(`${this.base}/site/catalogue`, options); }
+  site<T = any>(options?: RequestOptions): Promise<T> { return this.http.get<T>(`${this.base}/site`, options); }
+  applySiteTemplate<T = any>(key: string, options?: RequestOptions): Promise<T> { return this.http.post<T>(`${this.base}/site/template`, { key }, options); }
+  /** Save the draft. Pass `expectedRevision` (the revision you read) so a newer save is never overwritten. */
+  saveSite<T = any>(input: { blocks?: unknown[]; theme?: Record<string, unknown>; seo?: Record<string, unknown>; expectedRevision?: number }, options?: RequestOptions): Promise<T> { return this.http.put<T>(`${this.base}/site`, input, options); }
+  siteEnquiries<T = any>(options?: RequestOptions): Promise<T> { return this.http.get<T>(`${this.base}/site/enquiries`, options); }
+
   // the assembled definition
   definition<T = any>(options?: RequestOptions): Promise<T> { return this.http.get<T>(`${this.base}/definition`, options); }
   validate<T = any>(options?: RequestOptions): Promise<T> { return this.http.post<T>(`${this.base}/definition/validate`, {}, options); }

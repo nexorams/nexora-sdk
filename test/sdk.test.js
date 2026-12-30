@@ -805,6 +805,14 @@ test('Nexora SDK Comprehensive Test Suite', async (t) => {
       assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities');
       await app.addRelationship('club', { key: 'owner', targetEntityKey: 'member', kind: 'MANY_TO_ONE' });
       assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities/club/relationships');
+      await app.applySiteTemplate('church');
+      assert.equal(lastRequest.method, 'POST');
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/site/template');
+      await app.saveSite({ blocks: [], expectedRevision: 3 });
+      assert.equal(lastRequest.method, 'PUT');
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/site');
+      await app.siteCatalogue();
+      assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/site/catalogue');
       await app.change('roles', 'teacher', { name: 'Teacher' });
       assert.equal(lastRequest.method, 'PUT');
       assert.equal(lastRequest.url, '/developer/v1/cloud/build/applications/0123456789abcdef01234567/roles/teacher');
