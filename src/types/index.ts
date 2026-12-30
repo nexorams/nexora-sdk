@@ -433,6 +433,8 @@ export interface ProjectModuleItem {
   capabilities: string[];
   roleCapabilities?: Record<string, string[]>;
   enabledAt?: string | null;
+  /** true for a foundation module of the sector (nothing to activate) */
+  included?: boolean;
   [key: string]: unknown;
 }
 
@@ -442,6 +444,15 @@ export interface ProjectCreditSummary {
   remainingCredits: number | null;
   unlimited: boolean;
   isUnlimited: boolean;
+  [key: string]: unknown;
+}
+
+export interface ProjectModuleActivation {
+  success?: boolean;
+  message?: string;
+  enabledModules?: string[];
+  /** true when the module is a foundation module of the sector: included on every project, nothing to activate */
+  included?: boolean;
   [key: string]: unknown;
 }
 

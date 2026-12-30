@@ -221,6 +221,10 @@ export class HttpClient {
     return this.request<T>(path, 'POST', body, options);
   }
 
+  public put<T = any>(path: string, body?: any, options?: RequestOptions): Promise<T> {
+    return this.request<T>(path, 'PUT', body, options);
+  }
+
   public patch<T = any>(path: string, body?: any, options?: RequestOptions): Promise<T> {
     return this.request<T>(path, 'PATCH', body, options);
   }

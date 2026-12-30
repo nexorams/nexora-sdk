@@ -11,6 +11,8 @@ export { parseRetryAfter } from './http/retryAfter.js';
 export type { MarketplaceAuthOptions, TokenClaims, TokenIntrospection, TokenSet, TokenStore, TokenManagerOptions, WebhookEvent } from './marketplace.js';
 export { OrganizationsResource } from './resources/organizations.js';
 export { ProjectResource } from './resources/project.js';
+export { SchoolOpsResource } from './resources/schoolOps.js';
+export type { SchoolOperation, SchoolOpsCallOptions } from './resources/schoolOps.js';
 export { SchoolResource } from './resources/school.js';
 export { HospitalResource } from './resources/hospital.js';
 export { HotelResource } from './resources/hotel.js';

@@ -12,6 +12,7 @@ import { PharmacyResource } from './resources/pharmacy.js';
 import { PlansResource } from './resources/plans.js';
 import { ProjectResource } from './resources/project.js';
 import { SchoolResource } from './resources/school.js';
+import { SchoolOpsResource } from './resources/schoolOps.js';
 import { SubscriptionsResource } from './resources/subscriptions.js';
 import { UsageResource } from './resources/usage.js';
 import { UsersResource } from './resources/users.js';
@@ -26,6 +27,8 @@ export class Nexora {
   public readonly baseUrl: string;
 
   public readonly project: ProjectResource;
+  /** The school's whole management system by code: students, classes, CBT, results, fees and more. */
+  public readonly schoolOps: SchoolOpsResource;
   public readonly organizations: OrganizationsResource;
   public readonly users: UsersResource;
   public readonly modules: ModulesResource;
@@ -139,6 +142,7 @@ export class Nexora {
     );
 
     this.project = new ProjectResource(this.http);
+    this.schoolOps = new SchoolOpsResource(this.http);
     this.organizations = new OrganizationsResource(this.http);
     this.users = new UsersResource(this.http);
     this.modules = new ModulesResource(this.http);

@@ -781,6 +781,31 @@ test('Nexora SDK Comprehensive Test Suite', async (t) => {
       assert.equal(lastRequest.url, '/developer/v1/project/module-credits');
       assert.equal(creditsRes.limit, 10);
       assert.equal(creditsRes.remainingCredits, 10);
+
+      mockResponse = { statusCode: 200, body: { data: { success: true, enabledModules: ['ATTENDANCE'] } } };
+      const enabled = await client.project.enableModule('SCH_ATTENDANCE');
+      assert.equal(lastRequest.method, 'POST');
+      assert.equal(lastRequest.url, '/developer/v1/project/modules/SCH_ATTENDANCE/enable');
+      assert.deepEqual(enabled.enabledModules, ['ATTENDANCE']);
+      await client.project.disableModule('ATTENDANCE');
+      assert.equal(lastRequest.url, '/developer/v1/project/modules/ATTENDANCE/disable');
+    });
+
+    await t2.test('School operations: verbs map to /school-ops and act-as-student sends the header', async () => {
+      mockResponse = { statusCode: 200, body: { data: { _id: 'c1' } } };
+      await client.schoolOps.post('classes', '', { name: 'JSS 1' });
+      assert.equal(lastRequest.method, 'POST');
+      assert.equal(lastRequest.url, '/developer/v1/school-ops/classes');
+      await client.schoolOps.put('cbt', 'questions/q1/status', { status: 'approved' });
+      assert.equal(lastRequest.method, 'PUT');
+      assert.equal(lastRequest.url, '/developer/v1/school-ops/cbt/questions/q1/status');
+      await client.schoolOps.resource('fees').get('admin/payments');
+      assert.equal(lastRequest.url, '/developer/v1/school-ops/fees/admin/payments');
+      assert.equal(lastRequest.headers['x-act-as-student'], undefined);
+      await client.schoolOps.asStudent('stu_9').post('cbt', 'exams/e1/start', {});
+      assert.equal(lastRequest.headers['x-act-as-student'], 'stu_9');
+      await client.schoolOps.catalog();
+      assert.equal(lastRequest.url, '/developer/v1/school-ops');
     });
 
     await t2.test('Domain Resources & Multi-Tenant X-Organization-Id Header Propagation', async (t3) => {

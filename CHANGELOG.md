@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `nexora.schoolOps`: the school's whole management system by code (`catalog`, `get/post/put/patch/delete`, `resource(name)`, `asStudent(id)`), through `/developer/v1/school-ops`.
+- `project.enableModule(code)` / `project.disableModule(code)` (`POST /project/modules/:code/enable|disable`, scope `modules.manage`).
+- `HttpClient.put`.
+
 ## [2.5.0] - 2026-12-29
 
 Parent Portal resources and Marketplace installation-token support. Fixed: the version sent in the User-Agent now matches package.json.
