@@ -3,5 +3,5 @@
  * change package.json (for example with `npm version`) and this file follows on the next typecheck/build.
  * The value is sent in the User-Agent header (shown in Developer Portal request logs).
  */
-export const SDK_VERSION = '2.5.0';
+export const SDK_VERSION = '2.6.0';
 export const USER_AGENT = `Nexora-Node-SDK/${SDK_VERSION}`;
